@@ -338,5 +338,8 @@ Temporary Items
 _deps
 lib/
 .devcontainer/
+lab3/generate.py
+lab3/input.txt
+lab3/report/benchmark.txt
 
 # End of https://www.toptal.com/developers/gitignore/api/clion,clion+all,c++,c,macos,jetbrains+all
