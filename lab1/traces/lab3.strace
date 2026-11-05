@@ -1,0 +1,105 @@
+3527  execve("./lab3/lab3", ["./lab3/lab3", "-t", "4", "-k", "1", "-w", "3", "-b", "2"], 0xffffc8882f78 /* 7 vars */) = 0
+3527  brk(NULL)                         = 0xaaaad75a2000
+3527  mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffff81445000
+3527  faccessat(AT_FDCWD, "/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory)
+3527  openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+3527  fstat(3, {st_mode=S_IFREG|0644, st_size=15359, ...}) = 0
+3527  mmap(NULL, 15359, PROT_READ, MAP_PRIVATE, 3, 0) = 0xffff81441000
+3527  close(3)                          = 0
+3527  openat(AT_FDCWD, "/lib/aarch64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+3527  read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0\360\206\2\0\0\0\0\0@\0\0\0\0\0\0\0\350:\32\0\0\0\0\0\0\0\0\0@\08\0\n\0@\0=\0<\0\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0000\2\0\0\0\0\0\0000\2\0\0\0\0\0\0\10\0\0\0\0\0\0\0\3\0\0\0\4\0\0\0\300_\26\0\0\0\0\0\300_\26\0\0\0\0\0\300_\26\0\0\0\0\0\33\0\0\0\0\0\0\0\33\0\0\0\0\0\0\0\10\0\0\0\0\0\0\0\1\0\0\0\5\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\211\235\31\0\0\0\0\0\211\235\31\0\0\0\0\0\0\0\1\0\0\0\0\0\1\0\0\0\6\0\0\0\0\321\31\0\0\0\0\0\0\321\32\0\0\0\0\0"..., 832) = 832
+3527  fstat(3, {st_mode=S_IFREG|0755, st_size=1722920, ...}) = 0
+3527  mmap(NULL, 1892240, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_DENYWRITE, -1, 0) = 0xffff81241000
+3527  mmap(0xffff81250000, 1826704, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0) = 0xffff81250000
+3527  munmap(0xffff81241000, 61440)     = 0
+3527  munmap(0xffff8140e000, 3984)      = 0
+3527  mprotect(0xffff813ea000, 77824, PROT_NONE) = 0
+3527  mmap(0xffff813fd000, 20480, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x19d000) = 0xffff813fd000
+3527  mmap(0xffff81402000, 49040, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0xffff81402000
+3527  close(3)                          = 0
+3527  set_tid_address(0xffff81445fb0)   = 3527
+3527  set_robust_list(0xffff81445fc0, 24) = 0
+3527  rseq(0xffff81446600, 0x20, 0, 0xd428bc00) = 0
+3527  mprotect(0xffff813fd000, 12288, PROT_READ) = 0
+3527  mprotect(0xaaaad403f000, 4096, PROT_READ) = 0
+3527  mprotect(0xffff8144d000, 8192, PROT_READ) = 0
+3527  prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+3527  munmap(0xffff81441000, 15359)     = 0
+3527  openat(AT_FDCWD, "../output.txt", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 3
+3527  dup3(3, 1, 0)                     = 1
+3527  close(3)                          = 0
+3527  fstat(0, {st_mode=S_IFREG|0644, st_size=70, ...}) = 0
+3527  getrandom("\x6c\x7b\x3e\x2c\x09\x01\xc2\x18", 8, GRND_NONBLOCK) = 8
+3527  brk(NULL)                         = 0xaaaad75a2000
+3527  brk(0xaaaad75c3000)               = 0xaaaad75c3000
+3527  read(0, "5 5\n1 2 3 4 5\n6 7 8 9 10\n11 12 13 14 15\n16 17 18 19 20\n21 22 23 24 25\n", 4096) = 70
+3527  getpid()                          = 3527
+3527  write(2, "PID: 3527; \320\274\320\260\320\272\321\201\320\270\320\274\321\203\320\274 \320\277\320\276\321\202\320\276\320\272\320\276\320\262: 4\n", 46) = 46
+3527  rt_sigaction(SIGRT_1, {sa_handler=0xffff812d2840, sa_mask=[], sa_flags=SA_ONSTACK|SA_RESTART|SA_SIGINFO}, NULL, 8) = 0
+3527  rt_sigprocmask(SIG_UNBLOCK, [RTMIN RT_1], NULL, 8) = 0
+3527  mmap(NULL, 8454144, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0xffff80a40000
+3527  mprotect(0xffff80a50000, 8388608, PROT_READ|PROT_WRITE) = 0
+3527  rt_sigprocmask(SIG_BLOCK, ~[], [], 8) = 0
+3527  clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff8124f270, parent_tid=0xffff8124f270, exit_signal=0, stack=0xffff80a40000, stack_size=0x80ea60, tls=0xffff8124f8e0} => {parent_tid=[3528]}, 88) = 3528
+3527  rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+3528  rseq(0xffff8124f8c0, 0x20, 0, 0xd428bc00 <unfinished ...>
+3527  mmap(NULL, 8454144, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0 <unfinished ...>
+3528  <... rseq resumed>)               = 0
+3527  <... mmap resumed>)               = 0xffff80230000
+3528  set_robust_list(0xffff8124f280, 24 <unfinished ...>
+3527  mprotect(0xffff80240000, 8388608, PROT_READ|PROT_WRITE <unfinished ...>
+3528  <... set_robust_list resumed>)    = 0
+3527  <... mprotect resumed>)           = 0
+3528  rt_sigprocmask(SIG_SETMASK, [],  <unfinished ...>
+3527  rt_sigprocmask(SIG_BLOCK, ~[],  <unfinished ...>
+3528  <... rt_sigprocmask resumed>NULL, 8) = 0
+3527  <... rt_sigprocmask resumed>[], 8) = 0
+3528  rt_sigprocmask(SIG_BLOCK, ~[RT_1],  <unfinished ...>
+3527  clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff80a3f270, parent_tid=0xffff80a3f270, exit_signal=0, stack=0xffff80230000, stack_size=0x80ea60, tls=0xffff80a3f8e0} <unfinished ...>
+3528  <... rt_sigprocmask resumed>NULL, 8) = 0
+3528  madvise(0xffff80a40000, 8314880, MADV_DONTNEED <unfinished ...>
+3527  <... clone3 resumed> => {parent_tid=[3529]}, 88) = 3529
+3528  <... madvise resumed>)            = 0
+3527  rt_sigprocmask(SIG_SETMASK, [],  <unfinished ...>
+3529  rseq(0xffff80a3f8c0, 0x20, 0, 0xd428bc00 <unfinished ...>
+3528  exit(0 <unfinished ...>
+3527  <... rt_sigprocmask resumed>NULL, 8) = 0
+3529  <... rseq resumed>)               = 0
+3528  <... exit resumed>)               = ?
+3527  mmap(NULL, 8454144, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0 <unfinished ...>
+3529  set_robust_list(0xffff80a3f280, 24 <unfinished ...>
+3528  +++ exited with 0 +++
+3527  <... mmap resumed>)               = 0xffff7fa20000
+3529  <... set_robust_list resumed>)    = 0
+3527  mprotect(0xffff7fa30000, 8388608, PROT_READ|PROT_WRITE <unfinished ...>
+3529  rt_sigprocmask(SIG_SETMASK, [],  <unfinished ...>
+3527  <... mprotect resumed>)           = 0
+3529  <... rt_sigprocmask resumed>NULL, 8) = 0
+3527  rt_sigprocmask(SIG_BLOCK, ~[],  <unfinished ...>
+3529  rt_sigprocmask(SIG_BLOCK, ~[RT_1],  <unfinished ...>
+3527  <... rt_sigprocmask resumed>[], 8) = 0
+3529  <... rt_sigprocmask resumed>NULL, 8) = 0
+3527  clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff8022f270, parent_tid=0xffff8022f270, exit_signal=0, stack=0xffff7fa20000, stack_size=0x80ea60, tls=0xffff8022f8e0} <unfinished ...>
+3529  madvise(0xffff80230000, 8314880, MADV_DONTNEED) = 0
+3527  <... clone3 resumed> => {parent_tid=[3530]}, 88) = 3530
+3529  exit(0 <unfinished ...>
+3527  rt_sigprocmask(SIG_SETMASK, [],  <unfinished ...>
+3530  rseq(0xffff8022f8c0, 0x20, 0, 0xd428bc00 <unfinished ...>
+3529  <... exit resumed>)               = ?
+3527  <... rt_sigprocmask resumed>NULL, 8) = 0
+3530  <... rseq resumed>)               = 0
+3529  +++ exited with 0 +++
+3527  futex(0xffff8022f270, FUTEX_WAIT_BITSET|FUTEX_CLOCK_REALTIME, 3530, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3530  set_robust_list(0xffff8022f280, 24) = 0
+3530  rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+3530  rt_sigprocmask(SIG_BLOCK, ~[RT_1], NULL, 8) = 0
+3530  madvise(0xffff7fa20000, 8314880, MADV_DONTNEED) = 0
+3530  exit(0)                           = ?
+3527  <... futex resumed>)              = 0
+3530  +++ exited with 0 +++
+3527  fstat(1, {st_mode=S_IFREG|0644, st_size=0, ...}) = 0
+3527  write(2, "\320\222\321\200\320\265\320\274\321\217: 0.001288 \321\201\n", 24) = 24
+3527  write(1, "\320\255\321\200\320\276\320\267\320\270\321\217:\n1 1 2 3 4 \n1 1 2 3 4 \n6 6 7 8 9 \n11 11 12 13 14 \n16 16 17 18 19 \n\320\235\320\260\321\200\320\260\321\211\320\270\320\262\320\260\320\275\320\270\320\265:\n7 8 9 10 10 \n12 13 14 15 15 \n17 18 19 20 20 \n22 23 24 25 25 \n22 23 24 25 25 \n", 180) = 180
+3527  lseek(0, -1, SEEK_CUR)            = 69
+3527  exit_group(0)                     = ?
+3527  +++ exited with 0 +++
