@@ -1,0 +1,11 @@
+find_package(Threads REQUIRED)
+find_path(ZMQ_INCLUDE_DIR NAMES zmq.h)
+find_library(ZMQ_LIBRARY NAMES zmq)
+if (NOT ZMQ_INCLUDE_DIR OR NOT ZMQ_LIBRARY)
+    message(FATAL_ERROR "ZeroMQ development files are required to build lab678")
+endif ()
+
+add_executable(lab678 main.c worker.c ipc.c)
+set_target_properties(lab678 PROPERTIES C_STANDARD_REQUIRED ON C_EXTENSIONS OFF)
+target_include_directories(lab678 PRIVATE "${ZMQ_INCLUDE_DIR}")
+target_link_libraries(lab678 PRIVATE Threads::Threads "${ZMQ_LIBRARY}")
