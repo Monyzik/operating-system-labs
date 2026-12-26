@@ -19,19 +19,24 @@ typedef struct {
     Slot slots[CLIENTS];
 } Shared;
 
+typedef enum { CLIENT, SERVER } Role;
+
 typedef struct {
+    Role role;
     int fd;
     Shared *data;
 } Channel;
 
 extern volatile sig_atomic_t stopped;
-Channel connect_ipc(bool server);
+
+Channel connect_ipc(Role role);
+void close_ipc(Channel channel);
+Slot *register_client(Channel channel);
+bool server_alive(Channel channel);
+bool client_alive(Channel channel, int index);
+
 void lock_data(Channel channel);
 void unlock_data(Channel channel);
-int claim_slot(Channel channel);
-bool connected(Channel channel, int index, pid_t pid);
-bool server_alive(Channel channel, pid_t pid);
-void close_ipc(Channel channel, bool server);
 void pause_ms(int ms);
 
 #endif

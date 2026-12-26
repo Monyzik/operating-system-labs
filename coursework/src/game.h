@@ -3,10 +3,15 @@
 
 #include <stdbool.h>
 
-enum { DIGITS = 4, MAX_PLAYERS = 8, NAME_SIZE = 32 };
-typedef struct { int bulls, cows; } Score;
-bool valid_number(const char *s);
+enum { DIGITS = 4 };
+
+typedef struct {
+    int bulls;
+    int cows;
+} Score;
+
+bool valid_number(const char *number);
+bool generate(char secret[DIGITS + 1]);
 Score score(const char *secret, const char *guess);
-void generate(char secret[DIGITS + 1]);
 
 #endif

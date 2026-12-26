@@ -9,9 +9,7 @@
 #include <time.h>
 #include <unistd.h>
 
-// Байт 0 занят сервером, байт 1 защищает данные, остальные резервируют клиенты.
-// Ядро снимает блокировки процесса даже после SIGKILL.
-enum { SERVER = 0, DATA = 1, FIRST_CLIENT = 2 };
+enum { SERVER_LOCK = 0, DATA_LOCK = 1, FIRST_CLIENT_LOCK = 2 };
 static char path[64];
 volatile sig_atomic_t stopped;
 
@@ -38,42 +36,42 @@ static int file_lock(int fd, int offset, short type, int cmd) {
 }
 
 void lock_data(Channel c) {
-    file_lock(c.fd, DATA, F_WRLCK, F_SETLKW);
+    file_lock(c.fd, DATA_LOCK, F_WRLCK, F_SETLKW);
 }
 
 void unlock_data(Channel c) {
-    file_lock(c.fd, DATA, F_UNLCK, F_SETLKW);
+    file_lock(c.fd, DATA_LOCK, F_UNLCK, F_SETLKW);
 }
 
-bool server_alive(Channel c, pid_t pid) {
-    return pid > 0 && file_lock(c.fd, SERVER, F_WRLCK, F_GETLK) == pid;
+bool server_alive(Channel c) {
+    pid_t server = c.data->server;
+    return server > 0 && file_lock(c.fd, SERVER_LOCK, F_WRLCK, F_GETLK) == server;
 }
 
-bool connected(Channel c, int i, pid_t pid) {
-    return pid > 0 && file_lock(c.fd, FIRST_CLIENT + i, F_WRLCK, F_GETLK) == pid;
+bool client_alive(Channel c, int index) {
+    int offset = FIRST_CLIENT_LOCK + index;
+    return file_lock(c.fd, offset, F_WRLCK, F_GETLK) == c.data->slots[index].pid;
 }
 
-int claim_slot(Channel c) {
-    for (int i = 0; i < CLIENTS; ++i) {
-        if (!c.data->slots[i].pid &&
-            file_lock(c.fd, FIRST_CLIENT + i, F_WRLCK, F_SETLK) == 0) {
-            c.data->slots[i] = (Slot){.pid = getpid()};
-            return i;
-        }
-    }
-    return -1;
-}
-
-Channel connect_ipc(bool server) {
-    struct sigaction action = {.sa_handler = stop};
-    sigemptyset(&action.sa_mask);
-    if (sigaction(SIGINT, &action, NULL) || sigaction(SIGTERM, &action, NULL))
-        fail("sigaction");
-    snprintf(path, sizeof path, ".bulls-%lu.ipc", (unsigned long)getuid());
-    int fd = open(path, O_RDWR | O_NOFOLLOW | (server ? O_CREAT : 0), 0600);
-    if (fd < 0) fail("Откройте сервер и клиент в одном каталоге");
-    Channel c = {.fd = fd};
+Slot *register_client(Channel c) {
     lock_data(c);
+    if (!server_alive(c)) {
+        fprintf(stderr, "Сервер недоступен.\n");
+        exit(EXIT_FAILURE);
+    }
+    for (int i = 0; i < CLIENTS; ++i) {
+        Slot *slot = &c.data->slots[i];
+        if (slot->pid != 0) continue;
+        if (file_lock(c.fd, FIRST_CLIENT_LOCK + i, F_WRLCK, F_SETLK) < 0) continue;
+        *slot = (Slot){.pid = getpid()};
+        unlock_data(c);
+        return slot;
+    }
+    fprintf(stderr, "Сервер заполнен.\n");
+    exit(EXIT_FAILURE);
+}
+
+static void prepare_file(int fd, bool server) {
     struct stat st;
     if (fstat(fd, &st) < 0) fail("fstat");
     if (!S_ISREG(st.st_mode) || st.st_uid != getuid() || st.st_nlink != 1 ||
@@ -82,7 +80,7 @@ Channel connect_ipc(bool server) {
         exit(EXIT_FAILURE);
     }
     if (server) {
-        if (file_lock(fd, SERVER, F_WRLCK, F_SETLK) < 0) {
+        if (file_lock(fd, SERVER_LOCK, F_WRLCK, F_SETLK) < 0) {
             fprintf(stderr, "Сервер уже запущен\n");
             exit(EXIT_FAILURE);
         }
@@ -91,6 +89,23 @@ Channel connect_ipc(bool server) {
         fprintf(stderr, "Сервер ещё не готов\n");
         exit(EXIT_FAILURE);
     }
+}
+
+Channel connect_ipc(Role role) {
+    bool server = role == SERVER;
+    struct sigaction action = {.sa_handler = stop};
+    sigemptyset(&action.sa_mask);
+    if (sigaction(SIGINT, &action, NULL) || sigaction(SIGTERM, &action, NULL))
+        fail("sigaction");
+
+    snprintf(path, sizeof path, ".bulls-%lu.ipc", (unsigned long)getuid());
+    int fd = open(path, O_RDWR | O_NOFOLLOW | (server ? O_CREAT : 0), 0600);
+    if (fd < 0) fail(server ? "open" : "Сначала запустите сервер в этом же каталоге");
+    Channel c = {.role = role, .fd = fd};
+    lock_data(c);
+
+    prepare_file(fd, server);
+
     c.data = mmap(NULL, sizeof(Shared), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
     if (c.data == MAP_FAILED) fail("mmap");
     if (server) *c.data = (Shared){.server = getpid()};
@@ -98,8 +113,12 @@ Channel connect_ipc(bool server) {
     return c;
 }
 
-void close_ipc(Channel c, bool server) {
-    if (server && unlink(path) < 0) perror("unlink");
+void close_ipc(Channel c) {
+    if (c.role == SERVER) {
+        lock_data(c);
+        c.data->server = 0;
+        if (unlink(path) < 0) perror("unlink");
+    }
     if (munmap(c.data, sizeof(Shared)) < 0) perror("munmap");
     if (close(c.fd) < 0) perror("close");
 }
